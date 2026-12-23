@@ -28,6 +28,10 @@ def str_bool(value):
     raise argparse.ArgumentTypeError('Expected a boolean value (true/false or 1/0).')
 
 def get_args_parser(func_args):
+    # Supported computation backends (--backend) and target devices (--target) for DNN inference.
+    # Backends specify the inference engine (e.g., "default" auto-selects an engine, "opencv",
+    # "openvino", "vkcom", or "cuda"), while targets select the hardware and precision
+    # (e.g., CPU, OpenCL/CUDA with FP32 or FP16, Vulkan, or VPU accelerators).
     backends = ("default", "openvino", "opencv", "vkcom", "cuda")
     targets = ("cpu", "opencl", "opencl_fp16", "ncs2_vpu", "hddl_vpu", "vulkan", "cuda", "cuda_fp16")
 
