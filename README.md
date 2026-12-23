@@ -34,3 +34,29 @@ Please read the [contribution guidelines](https://github.com/opencv/opencv/wiki/
 * [Follow OpenCV on Mastodon](https://mastodon.social/@opencv) in the Fediverse
 * [Follow OpenCV on X](https://x.com/opencvofficial)
 * [OpenCV.ai](https://opencv.ai): Computer Vision and AI development services from the OpenCV team.
+
+## Quick Start: Running a DNN Classification Sample
+
+You can test a pre-trained image classification model (such as GoogLeNet) using the Python sample script in `samples/dnn/classification.py`.
+
+1. **Navigate to the DNN samples directory and configure paths (Linux/macOS):**
+   ```bash
+   cd samples/dnn
+   export OPENCV_DOWNLOAD_CACHE_DIR=/path/to/model_cache
+   export OPENCV_SAMPLES_DATA_PATH=/path/to/opencv/samples/data
+   ```
+   *(On Windows PowerShell, use `$env:OPENCV_DOWNLOAD_CACHE_DIR="..."` and `$env:OPENCV_SAMPLES_DATA_PATH="..."` instead.)*
+
+2. **Download a pre-trained model:**
+   ```bash
+   python download_models.py googlenet
+   ```
+
+3. **Run image classification:**
+   ```bash
+   python classification.py googlenet --input=path/to/image
+   ```
+   * Omit `--input` to capture frames directly from a connected camera.
+   * Use `--model` if you want to specify a local model file path directly.
+   * Optional flags `--backend` (`default`, `openvino`, `opencv`, `vkcom`, `cuda`) and `--target` (`cpu`, `opencl`, `opencl_fp16`, `ncs2_vpu`, `hddl_vpu`, `vulkan`, `cuda`, `cuda_fp16`) let you choose the inference engine and hardware target.
+   * Press `q` or `Esc` to close the output window.
